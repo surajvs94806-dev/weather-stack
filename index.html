@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Weatherstack Glassmorphic App</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="background"></div>
+  <div class="container">
+    <div class="card glass">
+      <h1 class="title">Weatherstack Portal</h1>
+      <form id="weather-form" class="form">
+        <div class="field">
+          <label for="username">Username</label>
+          <input type="text" id="username" name="username" required />
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" required />
+        </div>
+        <div class="field inline">
+          <label>
+            <input type="radio" name="mode" value="login" checked />
+            Login
+          </label>
+          <label>
+            <input type="radio" name="mode" value="signup" />
+            Signup
+          </label>
+        </div>
+        <div class="field">
+          <label for="city">City</label>
+          <input type="text" id="city" name="city" placeholder="e.g. London" required />
+        </div>
+        <div class="buttons">
+          <button type="button" id="signup-btn" class="secondary">Signup</button>
+          <button type="button" id="login-btn" class="secondary">Login</button>
+          <button type="submit" class="primary">Submit</button>
+        </div>
+      </form>
+      <div id="message" class="message"></div>
+      <div id="weather-result" class="weather-result"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
+

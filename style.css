@@ -1,0 +1,215 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: radial-gradient(circle at top left, #1e3c72, #2a5298 40%, #0f2027);
+  color: #f9fafb;
+}
+
+.background {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 10% 20%, rgba(255, 255, 255, 0.18) 0, transparent 55%),
+    radial-gradient(circle at 80% 80%, rgba(56, 189, 248, 0.3) 0, transparent 60%);
+  filter: blur(4px);
+  z-index: 0;
+}
+
+.container {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 420px;
+  padding: 1.5rem;
+}
+
+.card.glass {
+  position: relative;
+  padding: 2.5rem 2rem 2rem;
+  border-radius: 24px;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.14),
+    rgba(255, 255, 255, 0.04)
+  );
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow:
+    0 18px 45px rgba(15, 23, 42, 0.65),
+    0 0 0 1px rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(20px) saturate(150%);
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: radial-gradient(circle at 0 0, rgba(96, 165, 250, 0.45), transparent 55%);
+  opacity: 0.65;
+  mix-blend-mode: soft-light;
+  pointer-events: none;
+}
+
+.title {
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 1.6rem;
+  text-align: center;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.field.inline {
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 1.5rem;
+  font-size: 0.9rem;
+}
+
+label {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: rgba(226, 232, 240, 0.9);
+}
+
+input[type="text"],
+input[type="password"] {
+  border-radius: 12px;
+  border: 1px solid rgba(148, 163, 184, 0.5);
+  padding: 0.7rem 0.85rem;
+  font-size: 0.95rem;
+  background: rgba(15, 23, 42, 0.35);
+  color: #e5e7eb;
+  outline: none;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+}
+
+input::placeholder {
+  color: rgba(148, 163, 184, 0.85);
+}
+
+input:focus {
+  border-color: rgba(96, 165, 250, 0.9);
+  box-shadow: 0 0 0 1px rgba(96, 165, 250, 0.55);
+  background: rgba(15, 23, 42, 0.6);
+}
+
+.buttons {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: space-between;
+  margin-top: 0.5rem;
+}
+
+button {
+  cursor: pointer;
+  border-radius: 999px;
+  border: none;
+  padding: 0.65rem 1.4rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.18s ease,
+    color 0.18s ease, border-color 0.18s ease;
+}
+
+button.primary {
+  flex: 1.1;
+  background: linear-gradient(135deg, #38bdf8, #6366f1);
+  color: #0b1120;
+  box-shadow: 0 10px 25px rgba(56, 189, 248, 0.4);
+}
+
+button.primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 14px 35px rgba(56, 189, 248, 0.55);
+}
+
+button.primary:active {
+  transform: translateY(0);
+  box-shadow: 0 8px 18px rgba(56, 189, 248, 0.4);
+}
+
+button.secondary {
+  flex: 0.9;
+  background: rgba(15, 23, 42, 0.7);
+  color: #e5e7eb;
+  border: 1px solid rgba(148, 163, 184, 0.65);
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.75);
+}
+
+button.secondary:hover {
+  background: rgba(15, 23, 42, 0.9);
+  transform: translateY(-1px);
+}
+
+button.secondary:active {
+  transform: translateY(0);
+}
+
+.message {
+  min-height: 1.4rem;
+  margin-top: 0.9rem;
+  font-size: 0.85rem;
+  color: #fbbf24;
+}
+
+.message.error {
+  color: #f87171;
+}
+
+.message.success {
+  color: #4ade80;
+}
+
+.weather-result {
+  margin-top: 0.75rem;
+  font-size: 0.9rem;
+  color: #e5e7eb;
+}
+
+.weather-result strong {
+  font-weight: 600;
+}
+
+@media (max-width: 480px) {
+  .card.glass {
+    padding: 1.8rem 1.4rem 1.6rem;
+  }
+
+  .title {
+    font-size: 1.35rem;
+  }
+
+  .buttons {
+    flex-direction: column;
+  }
+}
+

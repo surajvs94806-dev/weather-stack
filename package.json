@@ -1,0 +1,18 @@
+{
+  "name": "weatherstack-glassmorphic-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Minimal Weatherstack demo with glassmorphic login-style page.",
+  "scripts": {
+    "start": "npx serve ."
+  },
+  "keywords": [
+    "weatherstack",
+    "glassmorphism",
+    "frontend"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {}
+}
+
